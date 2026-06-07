@@ -4,7 +4,7 @@ volumes:
    tiledesk-datadb:
 services:
   dashboard:
-   image: tiledesk/tiledesk-dashboard:latest
+   image: ghcr.io/hussainhabeebi/tiledesk-dashboard:latest
    container_name: dashboard 
    environment: 
       - FEATURES_TOKEN=PAY:F-ANA:T-ACT:T-TRI:T-GRO:T-DEP:T-OPH:T-MTL:T-CAR:T-PSA:F-MTT:T-SUP:T-LBS:T-APP:T-DEV:F-NOT:T-IPS:F-ETK:F-RAS:F-PPB:F-PET:F-MTS:F-TIL:T-DGF:T-NAT:T-HPB:F-TOW:F-KNB:T-GPT:T-BAN:F-AST:F-MON:T-CNT:F-AUT:F-WUN:F-INT:T-DPA:T
@@ -15,7 +15,7 @@ services:
       - CDS_BASE_URL=/cds/
       - WS_URL
       - WS_URL_RELATIVE=/ws/
-      - BRAND_SRC
+      - BRAND_SRC=https://raw.githubusercontent.com/hussainhabeebi/tiledesk/master/brand/brand.json
       - REMOTE_JS_SRC
       - CHAT21_ENGINE=mqtt
       - UPLOAD_ENGINE=native
@@ -39,7 +39,7 @@ services:
       - "4500:80" #use expose if you want to block external access
 
   cds:
-   image: tiledesk/design-studio:latest
+   image: ghcr.io/hussainhabeebi/design-studio:latest
    container_name: cds 
    environment: 
       - FEATURES_TOKEN=PAY:F-ANA:T-ACT:T-TRI:T-GRO:T-DEP:T-OPH:T-MTL:T-CAR:T-PSA:F-MTT:T-SUP:T-LBS:T-APP:T-DEV:F-NOT:T-IPS:F-ETK:F-RAS:F-PPB:F-PET:F-MTS:F-TIL:T-DGF:T-NAT:T-HPB:F-TOW:F-KNB:T-GPT:T-BAN:F-AST:F-MON:T-CNT:F-AUT:F-WUN:F-INT:T-DPA:T
@@ -48,7 +48,7 @@ services:
       - DASHBOARD_URL=/dashboard/
       - WS_URL
       - WS_URL_RELATIVE=/ws/
-      - BRAND_SRC
+      - BRAND_SRC=https://raw.githubusercontent.com/hussainhabeebi/tiledesk/master/brand/brand.json
       - REMOTE_JS_SRC
       - UPLOAD_ENGINE=native
       - LOG_LEVEL=info
@@ -334,11 +334,6 @@ services:
         - 15672:15672
         - 1883:1883
         - 15675:15675
-    # healthcheck:
-    #     test: [ "CMD", "nc", "-z", "localhost", "5672" ]
-    #     interval: 5s
-    #     timeout: 15s
-    #     retries: 1
     
   mongo:
     container_name: mongo
@@ -352,10 +347,3 @@ services:
     image: redis:7.0.5
     ports:
       - "6379:6379"
-
-  #ngrok:
-  #  container_name: ngrok
-  #  image: wernight/ngrok
-  #  command: ngrok http server:3000    
-  #  ports:
-  #   -  '4040:4040'
